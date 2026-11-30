@@ -6,20 +6,11 @@ def main():
 
     print(game.get_score())
 
-    game.won_point("player1")
-    print(game.get_score())
+    winners = ["player1", "player1", "player2", "player1", "player1"]
 
-    game.won_point("player1")
-    print(game.get_score())
-
-    game.won_point("player2")
-    print(game.get_score())
-
-    game.won_point("player1")
-    print(game.get_score())
-
-    game.won_point("player1")
-    print(game.get_score())
+    for player_name in winners:
+        game.won_point(player_name)
+        print(game.get_score())
 
 
 if __name__ == "__main__":
