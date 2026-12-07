@@ -59,3 +59,31 @@ class Or:
 
     def test(self, player):
         return any(matcher.test(player) for matcher in self._matchers)
+
+
+class QueryBuilder:
+    def __init__(self, matchers=()):
+        self._matchers = matchers
+
+    def one_of(self, *builders):
+        matchers = []
+
+        for builder in builders:
+            matchers.append(builder.build())
+
+        or_matcher = Or(*matchers)
+        return QueryBuilder(self._matchers + (or_matcher,))
+
+    def plays_in(self, team):
+        return QueryBuilder(self._matchers + (PlaysIn(team),))
+
+    def has_at_least(self, value, attr):
+        return QueryBuilder(self._matchers + (HasAtLeast(value, attr),))
+
+    def has_fewer_than(self, value, attr):
+        return QueryBuilder(self._matchers + (HasFewerThan(value, attr),))
+
+    def build(self):
+        if not self._matchers:
+            return All()
+        return And(*self._matchers)
