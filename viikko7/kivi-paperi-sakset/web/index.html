@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#100b1b">
+    <title>Kuunkehrä — kivi, paperi, sakset</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true">
+      <span class="star star-one">✦</span>
+      <span class="star star-two">✧</span>
+      <span class="star star-three">✦</span>
+      <span class="star star-four">✧</span>
+      <span class="star star-five">✦</span>
+      <span class="orbit orbit-one"></span>
+      <span class="orbit orbit-two"></span>
+    </div>
+
+    <main class="shell">
+      <header class="masthead">
+        <a class="wordmark" href="/" aria-label="Kuunkehrän etusivu">
+          <svg class="moon-mark" viewBox="0 0 52 52" role="img" aria-label="Kuun sirppi">
+            <path d="M35.8 6.7a20 20 0 1 0 9.5 34A21.7 21.7 0 0 1 35.8 6.7Z"></path>
+            <path class="moon-spark" d="m15 8 1.4 4.2L20.5 14l-4.1 1.4L15 19.5l-1.4-4.1L9.5 14l4.1-1.8L15 8Z"></path>
+          </svg>
+          <span>Kuunkehrä</span>
+        </a>
+        <span class="masthead-note"><span class="status-dot"></span> Pieni peli kuunvalossa</span>
+      </header>
+
+      <section class="layout">
+        <div class="intro">
+          <p class="eyebrow"><span>✧</span> KOLME SIIRTOA, YKSI LOITSU <span>✧</span></p>
+          <h1>Anna kohtalon<br>pyöriä.</h1>
+          <p class="intro-copy">Kivi, paperi ja sakset — vanha taika, joka ratkeaa yhdellä siirrolla.</p>
+          <div class="orbit-illustration" aria-hidden="true">
+            <svg viewBox="0 0 300 210">
+              <path class="swirl-line" d="M31 140c-17-35 15-67 49-46 22 14 13 43-7 43-14 0-19-16-9-24 8-7 18 2 14 9"></path>
+              <path class="swirl-line swirl-line-soft" d="M100 169c32-34 75-36 104-17 23 15 14 37-3 36-14-1-14-17-4-20"></path>
+              <path class="orbit-path" d="M77 91C92 27 177 20 220 65c43 44 14 109-36 111"></path>
+              <path class="wand" d="m107 131 83-90"></path>
+              <path class="wand-tip" d="m190 41 2-17 7 11 11-2-10 10 5 12-12-8-10 7 4-13Z"></path>
+              <circle class="orbit-dot" cx="76" cy="91" r="4"></circle>
+              <circle class="orbit-dot" cx="184" cy="176" r="4"></circle>
+              <path class="tiny-star" d="m53 49 2.2 6.8 6.8 2.2-6.8 2.2-2.2 6.8-2.2-6.8-6.8-2.2 6.8-2.2 2.2-6.8Z"></path>
+              <path class="tiny-star" d="m246 118 1.6 4.6 4.6 1.6-4.6 1.6-1.6 4.6-1.6-4.6-4.6-1.6 4.6-1.6 1.6-4.6Z"></path>
+            </svg>
+            <span class="illustration-caption">onni suosii rohkeaa</span>
+          </div>
+          <div class="spell-note"><span class="note-star">✧</span><span>Valitse viisaasti. Tai anna kuun päättää.</span></div>
+        </div>
+
+        <section class="game-card" aria-labelledby="card-title">
+          <div class="card-corner corner-top" aria-hidden="true">✦</div>
+          <div class="card-corner corner-bottom" aria-hidden="true">✧</div>
+
+          <div id="setup">
+            <div class="card-heading">
+              <span class="section-kicker">ENSIMMÄINEN LOITSU</span>
+              <h2 id="card-title">Valitse vastustajasi</h2>
+              <p>Kenen kanssa kohtaat kohtalon?</p>
+            </div>
+            <form id="start-form">
+              <fieldset class="mode-list">
+                <legend class="sr-only">Pelimuoto</legend>
+                <label class="mode-option">
+                  <input type="radio" name="mode" value="b" checked>
+                  <span class="mode-icon">☽</span>
+                  <span class="mode-copy"><strong>Kiertäjä</strong><small>Vaihtaa siirtoa joka kierroksella</small></span>
+                  <span class="mode-check">✧</span>
+                </label>
+                <label class="mode-option">
+                  <input type="radio" name="mode" value="c">
+                  <span class="mode-icon">✷</span>
+                  <span class="mode-copy"><strong>Muistava kissa</strong><small>Oppii siirroistasi kierros kierrokselta</small></span>
+                  <span class="mode-check">✧</span>
+                </label>
+                <label class="mode-option">
+                  <input type="radio" name="mode" value="a">
+                  <span class="mode-icon">☾</span>
+                  <span class="mode-copy"><strong>Toinen noita</strong><small>Kaksi pelaajaa, yksi taikapiiri</small></span>
+                  <span class="mode-check">✧</span>
+                </label>
+              </fieldset>
+              <button class="primary-button" type="submit">Aloita loitsu <span>↗</span></button>
+            </form>
+            <p id="setup-error" class="error-message" role="alert"></p>
+            <p class="card-footnote"><span>✦</span> Kivi voittaa sakset · sakset voittaa paperin · paperi voittaa kiven</p>
+          </div>
+
+          <div id="game" hidden>
+            <div class="game-topline">
+              <span id="mode-name" class="section-kicker"></span>
+              <button id="change-mode" class="text-button" type="button">Lopeta peli</button>
+            </div>
+            <div class="scoreboard" aria-label="Pelitilanne">
+              <div class="score-cell"><span id="player-label">Sinä</span><strong id="player-score">0</strong></div>
+              <span class="score-divider">✦</span>
+              <div class="score-cell"><span id="opponent-label">Vastustaja</span><strong id="opponent-score">0</strong></div>
+            </div>
+            <p class="draw-count">Tasapelit <span id="draw-score">0</span></p>
+            <div class="round-display" aria-live="polite">
+              <div class="round-moon">☽</div>
+              <p id="prompt">Valitse siirtosi</p>
+              <p id="round-result" class="round-result">Kohtalo odottaa...</p>
+            </div>
+            <div class="move-grid" aria-label="Valitse siirto">
+              <button class="move-button" type="button" data-move="k">
+                <span class="move-symbol">●</span><span>Kivi</span>
+              </button>
+              <button class="move-button" type="button" data-move="p">
+                <span class="move-symbol paper-symbol">▤</span><span>Paperi</span>
+              </button>
+              <button class="move-button" type="button" data-move="s">
+                <span class="move-symbol scissors-symbol">✂</span><span>Sakset</span>
+              </button>
+            </div>
+            <p id="game-error" class="error-message" role="alert"></p>
+            <p class="card-footnote">Jokainen siirto on uusi mahdollisuus <span>✧</span></p>
+          </div>
+        </section>
+      </section>
+
+      <footer class="footer"><span>✧</span> KUUNKEHRÄ <span class="footer-line"></span> KIVI · PAPERI · SAKSET <span>✦</span></footer>
+    </main>
+  </body>
+</html>

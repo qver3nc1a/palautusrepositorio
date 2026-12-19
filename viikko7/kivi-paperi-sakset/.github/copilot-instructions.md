@@ -6,6 +6,9 @@ This is a small, dependency-free Python console application for rock-paper-sciss
 
 - Start the game from the repository root:
   - `uv run python src/index.py`
+- Start the browser interface:
+  - `uv run python src/verkkopalvelin.py`
+  - Open `http://127.0.0.1:8000` in a browser. The server binds to localhost and uses port 8000, not macOS-reserved port 5000.
 - Synchronize the environment from the lockfile:
   - `uv sync`
 - Run a module directly only if needed, for example:
@@ -20,6 +23,7 @@ There is currently no configured build step, lint command, test runner, or test 
 - `src/kivi_paperi_sakset.py` contains the shared game loop and move validation. Subclasses implement `_toisen_siirto(ensimmaisen_siirto)` so the loop stays the same across game modes.
 - `src/tuomari.py` records wins, losses, and draws and applies the Finnish move rules: `k` beats `s`, `s` beats `p`, and `p` beats `k`.
 - `src/tekoaly.py` and `src/tekoaly_parannettu.py` are the two AI implementations. The base game classes in `src/kps_*.py` connect those implementations to the shared loop.
+- `src/verkkopalvelin.py` serves the browser UI and JSON game endpoints using Python's standard library. It creates games through `pelitehdas.luo_peli`; `web/` contains the static HTML, CSS, and JavaScript. The browser sends moves to the existing game objects, whose shared game class records scores through `Tuomari`.
 
 The project does not use a Python package layout or an `src` package: modules import each other as top-level names and are run with `src` on `PYTHONPATH` by executing `src/index.py`.
 
