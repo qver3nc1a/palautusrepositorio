@@ -12,6 +12,7 @@ let sessionId = null;
 let mode = null;
 let firstMove = null;
 let requestInProgress = false;
+let gameOver = false;
 
 const resultMessages = {
   voitto: "Loistava siirto — voitit kierroksen!",
@@ -52,13 +53,22 @@ function showResult(round) {
         ? "Pelaaja 2 voittaa kierroksen."
         : result
     : result;
+  const gameWinner = mode === "a"
+    ? round.score.ekan_pisteet > round.score.tokan_pisteet
+      ? "Pelaaja 1 voittaa pelin!"
+      : "Pelaaja 2 voittaa pelin!"
+    : round.score.ekan_pisteet > round.score.tokan_pisteet
+      ? "Voitit pelin!"
+      : "Vastustaja voittaa pelin!";
 
   prompt.textContent = `${round.playerMoveName} vastaan ${round.opponentMoveName}`;
-  roundResult.textContent = winner;
+  roundResult.textContent = round.gameOver ? gameWinner : winner;
   roundResult.dataset.result = round.result;
   document.querySelector("#player-score").textContent = round.score.ekan_pisteet;
   document.querySelector("#opponent-score").textContent = round.score.tokan_pisteet;
   document.querySelector("#draw-score").textContent = round.score.tasapelit;
+  gameOver = round.gameOver;
+  setMovesDisabled(gameOver);
 }
 
 async function submitRound(move) {
@@ -87,7 +97,7 @@ async function submitRound(move) {
     }
   } finally {
     requestInProgress = false;
-    setMovesDisabled(false);
+    setMovesDisabled(gameOver);
   }
 }
 
@@ -102,6 +112,8 @@ startForm.addEventListener("submit", async (event) => {
     const session = await postJson("/api/games", { mode });
     sessionId = session.sessionId;
     firstMove = null;
+    gameOver = false;
+    setMovesDisabled(false);
     document.querySelector("#mode-name").textContent =
       document.querySelector(`input[name=mode][value="${mode}"]`)
         .closest(".mode-option")
@@ -128,7 +140,7 @@ startForm.addEventListener("submit", async (event) => {
 
 moveButtons.forEach((button) => {
   button.addEventListener("click", async () => {
-    if (!sessionId || requestInProgress) {
+    if (!sessionId || requestInProgress || gameOver) {
       return;
     }
 
@@ -147,6 +159,7 @@ changeModeButton.addEventListener("click", () => {
   sessionId = null;
   mode = null;
   firstMove = null;
+  gameOver = false;
   setup.hidden = false;
   game.hidden = true;
   setupError.textContent = "";

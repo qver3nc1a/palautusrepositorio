@@ -43,6 +43,59 @@ button {
   pointer-events: none;
 }
 
+.sky::before,
+.sky::after {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--gold);
+  content: "";
+  filter: drop-shadow(0 0 3px rgba(232, 201, 135, 0.75));
+  animation: starfield-twinkle 6s ease-in-out infinite alternate,
+    starfield-drift 18s ease-in-out infinite alternate;
+}
+
+.sky::before {
+  top: 3%;
+  left: 3%;
+  box-shadow:
+    8vw 13vh 0 rgba(232, 201, 135, 0.7),
+    19vw 38vh 0 rgba(215, 193, 255, 0.65),
+    31vw 9vh 0 rgba(232, 201, 135, 0.8),
+    43vw 27vh 0 rgba(215, 193, 255, 0.65),
+    56vw 14vh 0 rgba(232, 201, 135, 0.7),
+    68vw 39vh 0 rgba(215, 193, 255, 0.7),
+    82vw 19vh 0 rgba(232, 201, 135, 0.7),
+    94vw 34vh 0 rgba(215, 193, 255, 0.65),
+    13vw 61vh 0 rgba(215, 193, 255, 0.7),
+    27vw 82vh 0 rgba(232, 201, 135, 0.65),
+    39vw 54vh 0 rgba(215, 193, 255, 0.65),
+    51vw 91vh 0 rgba(232, 201, 135, 0.75),
+    65vw 68vh 0 rgba(215, 193, 255, 0.7),
+    77vw 87vh 0 rgba(232, 201, 135, 0.7),
+    89vw 59vh 0 rgba(215, 193, 255, 0.65);
+}
+
+.sky::after {
+  top: 8%;
+  left: 6%;
+  width: 1px;
+  height: 1px;
+  opacity: 0.7;
+  box-shadow:
+    4vw 31vh 0 1px rgba(215, 193, 255, 0.35),
+    15vw 6vh 0 1px rgba(232, 201, 135, 0.4),
+    24vw 72vh 0 1px rgba(215, 193, 255, 0.35),
+    36vw 43vh 0 1px rgba(232, 201, 135, 0.4),
+    48vw 74vh 0 1px rgba(215, 193, 255, 0.35),
+    61vw 5vh 0 1px rgba(232, 201, 135, 0.4),
+    73vw 53vh 0 1px rgba(215, 193, 255, 0.35),
+    86vw 79vh 0 1px rgba(232, 201, 135, 0.4),
+    97vw 11vh 0 1px rgba(215, 193, 255, 0.35);
+  animation-delay: -2s, -7s;
+}
+
 .star {
   position: absolute;
   color: var(--gold);
@@ -55,6 +108,19 @@ button {
 .star-three { top: 72%; left: 5%; font-size: 11px; animation-delay: 2s; }
 .star-four { top: 83%; right: 8%; font-size: 18px; animation-delay: 0.6s; }
 .star-five { top: 48%; right: 4%; font-size: 12px; animation-delay: 2.6s; }
+
+.shooting-star {
+  position: absolute;
+  top: 17%;
+  left: 78%;
+  width: 90px;
+  height: 1px;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 239, 195, 0.9), transparent);
+  filter: drop-shadow(0 0 4px rgba(232, 201, 135, 0.8));
+  transform: rotate(-35deg);
+  animation: shooting-star 14s ease-in-out 4s infinite;
+}
 
 .orbit {
   position: absolute;
@@ -628,6 +694,22 @@ h1 {
 @keyframes twinkle {
   0%, 100% { opacity: 0.35; transform: scale(0.8) rotate(0); }
   50% { opacity: 0.9; transform: scale(1.1) rotate(12deg); }
+}
+
+@keyframes starfield-twinkle {
+  from { opacity: 0.35; }
+  to { opacity: 0.8; }
+}
+
+@keyframes starfield-drift {
+  from { translate: 0 0; }
+  to { translate: 0 -12px; }
+}
+
+@keyframes shooting-star {
+  0%, 64%, 100% { opacity: 0; translate: 0 0; }
+  67% { opacity: 0.85; }
+  74% { opacity: 0; translate: -180px 100px; }
 }
 
 @media (max-width: 840px) {

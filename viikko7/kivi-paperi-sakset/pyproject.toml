@@ -4,3 +4,9 @@ version = "0.1.0"
 description = ""
 requires-python = ">=3.14"
 dependencies = []
+
+[dependency-groups]
+dev = [
+    "robotframework-browser>=21.1.0",
+    "robotframework-requests>=0.9.7",
+]

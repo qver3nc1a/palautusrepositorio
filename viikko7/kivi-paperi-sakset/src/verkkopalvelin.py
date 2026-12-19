@@ -19,6 +19,8 @@ PELI_NIMET = {
     "c": "Muistava tekoäly",
 }
 SIIRTO_NIMET = {"k": "Kivi", "p": "Paperi", "s": "Sakset"}
+VOITTOJEN_TAVOITE = 3
+VOITTOJOHTO = 2
 TIEDOSTOT = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/styles.css": ("styles.css", "text/css; charset=utf-8"),
@@ -96,6 +98,12 @@ class Pelipalvelin(BaseHTTPRequestHandler):
 
             pelityyppi, peli = peli_tiedot
             ennen = peli.pelitilanne()
+            if (
+                max(ennen["ekan_pisteet"], ennen["tokan_pisteet"]) >= VOITTOJEN_TAVOITE
+                and abs(ennen["ekan_pisteet"] - ennen["tokan_pisteet"]) >= VOITTOJOHTO
+            ):
+                raise ValueError("Peli on jo päättynyt.")
+
             if pelityyppi == "a":
                 if not isinstance(vastustajan_siirto, str):
                     raise ValueError("Toisen pelaajan siirto ei kelpaa.")
@@ -111,6 +119,10 @@ class Pelipalvelin(BaseHTTPRequestHandler):
         else:
             tulos = "tappio"
 
+        peli_paattyi = (
+            max(jalkeen["ekan_pisteet"], jalkeen["tokan_pisteet"]) >= VOITTOJEN_TAVOITE
+            and abs(jalkeen["ekan_pisteet"] - jalkeen["tokan_pisteet"]) >= VOITTOJOHTO
+        )
         return {
             "playerMove": siirto,
             "opponentMove": tokan_siirto,
@@ -119,6 +131,7 @@ class Pelipalvelin(BaseHTTPRequestHandler):
             "result": tulos,
             "score": jalkeen,
             "modeName": PELI_NIMET[pelityyppi],
+            "gameOver": peli_paattyi,
         }
 
     def _laheta_json(self, tiedot, tila=200):
